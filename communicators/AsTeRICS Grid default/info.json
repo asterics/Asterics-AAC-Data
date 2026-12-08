@@ -2,10 +2,11 @@
   "name": "AsTeRICS Grid default",
   "author": "AsTeRICS Foundation / UAS Technikum Wien",
   "website": "https://www.asterics-foundation.org/1270-2/",
-  "languages": ["ar", "bn", "bg", "zh", "en", "fr", "de", "he", "hi", "id", "it", "ja", "pl", "pt", "ro", "ru", "sr", "es", "tr", "uk", "ur"],
+  "languages": ["ar", "bn", "bg", "zh", "en", "fr", "de", "he", "hi", "id", "it", "ja", "pl", "pt", "ro", "ru", "sr", "es", "tr", "uk", "ur", "cs"],
   "description": {
     "en": "Demo configuration containing examples for basic communication, a YouTube player, webradio player, different keyboards and environmental control.",
-    "de": "Demo Konfiguration für einfache Kommunikation, einen YouTube-Player, Webradio-Player, verschiedene Keyboard-Layouts und Umgebungssteuerung."
+    "de": "Demo Konfiguration für einfache Kommunikation, einen YouTube-Player, Webradio-Player, verschiedene Keyboard-Layouts und Umgebungssteuerung.",
+    "cs": "Ukázková konfigurace s příklady pro základní komunikaci, přehrávač YouTube, webrádio, různé klávesnice a ovládání prostředí."
   },
   "priority": 10,
   "wordPrediction": true,
