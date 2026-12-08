@@ -1,13 +1,15 @@
 {
   "name": {
     "en": "ARASAAC Global Grid Core Communicator",
-    "es": "ARASAAC Comunicador Global Grid Core"
+    "es": "ARASAAC Comunicador Global Grid Core",
+    "cs": "ARASAAC Global Grid Core komunikátor"
   },
   "author": "ARASAAC",
   "website": "https://arasaac.org/",
   "description": {
     "en": "Dynamic communicator, developed by the ARASAAC team, with a robust vocabulary. Communicator based on the global grid where the core vocabulary is arranged on the left side, so that it appears on all the communicator grids, and a grid with peripheral vocabulary distributed by categories.",
-    "es": "Comunicador dinámico, elaborado por el equipo de ARASAAC, con vocabulario robusto. Comunicador planteado desde el tablero global donde se dispone el vocabulario esencial en el lado izquierdo, para que aparezca en todos los tableros del comunicador, y un tablero con vocabulario periférico distribuido por categorías."
+    "es": "Comunicador dinámico, elaborado por el equipo de ARASAAC, con vocabulario robusto. Comunicador planteado desde el tablero global donde se dispone el vocabulario esencial en el lado izquierdo, para que aparezca en todos los tableros del comunicador, y un tablero con vocabulario periférico distribuido por categorías.",
+    "cs": "Dynamický komunikátor, vytvořený týmem ARASAAC, s bohatou slovní zásobou. Komunikátor založený na globální mřížce: základní slovní zásoba je v levé části, takže se zobrazuje na všech mřížkách komunikátoru, a mřížka s okrajovou slovní zásobou je rozdělena do kategorií."
   },
   "wordPrediction": true,
   "tags": ["ARASAAC", "COMMUNICATOR"]
