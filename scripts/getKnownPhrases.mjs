@@ -1,4 +1,4 @@
-import { readFile } from 'fs/promises';
+import { readFile, readdir } from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
@@ -11,6 +11,7 @@ const CUSTOM_OUTPUT_FILENAME = "known_phrases_custom.json";
 const READABLE_FOLDER = "live_readable";
 const READABLE_SUFFIX = ".readable.json";
 const TTS_TEST_PHRASES_FILE = "../live_tts_test_phrases.json";
+const APP_LANG_DIRECTORY = "../../Asterics-AAC/app/lang";
 
 /**
  * Aggregates labels by locale from live_metadata.json and all referenced JSON files
@@ -82,6 +83,33 @@ async function aggregateLabels(masterFilePath, names, languages) {
         const testPhrases = Object.values(testPhrasesObject);
         console.log(`adding ${testPhrases.length} tts test phrases...`);
         testPhrases.forEach(phrase => finalLabels.add(normalizeText(phrase)));
+
+        console.log(`adding "thisIsAnEnglishSentence" test phrases...`);
+        const appLangDirectory = path.resolve(__dirname, APP_LANG_DIRECTORY);
+        let languageFiles = [];
+        try {
+            languageFiles = await readdir(appLangDirectory, { withFileTypes: true });
+        } catch (err) {
+            if (err.code !== 'ENOENT') throw err;
+        }
+
+        for (const languageFile of languageFiles) {
+            if (!languageFile.isFile() || !languageFile.name.toLowerCase().endsWith('.json')) continue;
+
+            let languageFileRaw;
+            try {
+                languageFileRaw = await readFile(path.join(appLangDirectory, languageFile.name), 'utf-8');
+            } catch (err) {
+                if (err.code === 'ENOENT') continue;
+                throw err;
+            }
+
+            const languageData = JSON.parse(languageFileRaw.replace(/^\uFEFF/, '').trim());
+            const phrase = normalizeText(languageData.thisIsAnEnglishSentence);
+            if (phrase) {
+                finalLabels.add(phrase);
+            }
+        }
 
         return Array.from(finalLabels).sort();
     } catch (err) {
