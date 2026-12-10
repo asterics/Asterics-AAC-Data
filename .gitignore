@@ -1,3 +1,6 @@
+known_phrases_custom.json
+known_phrases_custom.readable.json
+
 .env
 .gradle/
 *.iml

@@ -6,7 +6,7 @@
   "scripts": {
     "generate": "node scripts/generateMetadata.js && node scripts/generatePredefinedActions.js && node scripts/generateMetadata.js beta && node scripts/generatePredefinedActions.js beta",
     "generate-beta": "node scripts/generateMetadata.js beta && node scripts/generatePredefinedActions.js beta",
-    "phrases-get": "node scripts/getKnownPhrases.mjs",
+    "phrases-get": "node scripts/getKnownPhrasesCustom.mjs",
     "phrases-upload": "npm run phrases-get && node scripts/uploadKnownPhrases.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const OUTPUT_FILENAME = "known_phrases.json";
+const CUSTOM_OUTPUT_FILENAME = "known_phrases_custom.json";
 const READABLE_FOLDER = "live_readable";
 const READABLE_SUFFIX = ".readable.json";
 const TTS_TEST_PHRASES_FILE = "../live_tts_test_phrases.json";
@@ -14,9 +15,12 @@ const TTS_TEST_PHRASES_FILE = "../live_tts_test_phrases.json";
 /**
  * Aggregates labels by locale from live_metadata.json and all referenced JSON files
  * @param {string} masterFilePath - absolute or relative path to live_metadata.json
+ * @param {string[]} [names] - metadata names to include, ignoring case
+ * @param {string[]} [languages] - languages to include
  */
-async function aggregateLabels(masterFilePath) {
+async function aggregateLabels(masterFilePath, names, languages) {
     const finalLabels = new Set(); // { locale: [labels...] }
+    const nameSet = names === undefined ? undefined : new Set(names.map(name => name.toLowerCase()));
 
     try {
         // Resolve master file relative to script location
@@ -28,6 +32,12 @@ async function aggregateLabels(masterFilePath) {
 
         for (const item of masterData) {
             if (!item.url) continue;
+            if (nameSet !== undefined) {
+                const itemNames = typeof item.name === 'string'
+                    ? [item.name]
+                    : Object.values(item.name || {});
+                if (!itemNames.some(name => typeof name === 'string' && nameSet.has(name.toLowerCase()))) continue;
+            }
 
             // 2️⃣ Resolve URL relative to master file
             const jsonPath = path.resolve(path.dirname(masterPath), item.url);
@@ -44,12 +54,22 @@ async function aggregateLabels(masterFilePath) {
                 const elements = grid.gridElements || [];
                 for (const el of elements) {
                     const labelObj = el.label || {};
-                    for (let text of Object.values(labelObj)) {
-                        text = normalizeText(text);
-                        if (text) {
-                            finalLabels.add(text);
+                    if (languages) {
+                        for (let lang of languages) {
+                            let text = normalizeText(labelObj[lang]);
+                            if (text) {
+                                finalLabels.add(text);
+                            }
+                        }
+                    } else {
+                        for (let text of Object.values(labelObj)) {
+                            text = normalizeText(text);
+                            if (text) {
+                                finalLabels.add(text);
+                            }
                         }
                     }
+
                 }
             }
         }
@@ -65,19 +85,35 @@ async function aggregateLabels(masterFilePath) {
 
         return Array.from(finalLabels).sort();
     } catch (err) {
-        console.error('Error aggregating labels:');
+        console.error('Error aggregating labels:', err);
+        throw err;
     }
 }
 
-// Example usage
-(async () => {
+/**
+ * Generate known phrases for all configurations or only the specified names.
+ * @param {string[]} [names] - metadata names to include, ignoring case
+ */
+export async function getKnownPhrases(names, languages) {
+    if (names !== undefined && (!Array.isArray(names) || !names.every(name => typeof name === 'string'))) {
+        throw new TypeError('names must be an array of strings');
+    }
+
     // live_metadata.json is assumed to be in the parent folder of scripts/
     const masterFile = '../live_metadata.json';
-    const result = await aggregateLabels(masterFile);
+    const result = await aggregateLabels(masterFile, names, languages);
+    const outputFilename = names === undefined ? OUTPUT_FILENAME : CUSTOM_OUTPUT_FILENAME;
+    const readableFilename = names === undefined
+        ? OUTPUT_FILENAME + READABLE_SUFFIX
+        : "known_phrases_custom.readable.json";
 
-    fs.writeFileSync(path.join(__dirname, "..", OUTPUT_FILENAME), JSON.stringify(result));
-    fs.writeFileSync(path.join(__dirname, "..", READABLE_FOLDER, OUTPUT_FILENAME + READABLE_SUFFIX), JSON.stringify(result, null, 2));
-})();
+    fs.writeFileSync(path.join(__dirname, "..", outputFilename), JSON.stringify(result));
+    fs.writeFileSync(path.join(__dirname, "..", READABLE_FOLDER, readableFilename), JSON.stringify(result, null, 2));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+    await getKnownPhrases();
+}
 
 /**
  * Normalize a string for hashing / known phrases
