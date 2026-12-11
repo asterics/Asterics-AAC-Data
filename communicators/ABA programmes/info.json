@@ -2,9 +2,10 @@
   "name": "ABA Programmes_niveau avancé_V1",
   "author": "Créé par ABA Programmes - Ornella Grelier",
   "website": "https://www.abaprogrammes.com/",
-  "languages": ["fr"],
+  "languages": ["fr", "cs"],
   "description": {
     "fr": "Cette version propose un système de communication complet (robuste) qui permet de pouvoir communiquer sur des thèmes larges et variés immédiatement. Nous vous conseillons vivement de l’adapter au profil, besoins et intérêts de votre apprenant. Contactez-nous si vous avez besoin d’aide dans la mise en place (info@abaprogrammes.com)",
+    "cs": "Tato verze nabízí kompletní (robustní) komunikační systém, který umožňuje ihned komunikovat na široká a různorodá témata. Důrazně doporučujeme přizpůsobit ji profilu, potřebám a zájmům vašeho uživatele. Pokud potřebujete pomoc s nastavením, kontaktujte nás (info@abaprogrammes.com)",
     "en": "This version offers a complete (robust) communication system that allows for immediate communication on a wide range of topics. We strongly recommend adapting it to your learner’s profile, needs, and interests. Contact us if you need help with the setup (info@abaprogrammes.com)"
   },
   "wordPrediction": true,
